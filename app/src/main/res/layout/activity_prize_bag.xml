@@ -13,14 +13,12 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/bagBackButton"
+            style="@style/Widget.Nursia.Button.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/button_soft_action"
-            android:text="← Volver"
-            android:textAllCaps="false"
-            android:textColor="@color/ink" />
+            android:text="← Volver" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -28,7 +26,7 @@
             android:layout_marginTop="16dp"
             android:text="Mi mochila"
             android:textColor="@color/ink"
-            android:textSize="26sp" />
+            android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
         <TextView
             android:id="@+id/bagEmptyText"

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_gradient_anim"
@@ -13,14 +14,12 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/accountBackButton"
+            style="@style/Widget.Nursia.Button.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/button_soft_action"
-            android:text="← Volver"
-            android:textAllCaps="false"
-            android:textColor="@color/ink" />
+            android:text="← Volver" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -28,7 +27,7 @@
             android:layout_marginTop="16dp"
             android:text="Cuenta y sincronización"
             android:textColor="@color/ink"
-            android:textSize="26sp" />
+            android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
         <TextView
             android:id="@+id/accountStatusText"
@@ -48,41 +47,52 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
-        <EditText
-            android:id="@+id/emailInput"
+        <com.google.android.material.textfield.TextInputLayout
+            style="?attr/textInputOutlinedStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:hint="Correo electrónico"
-            android:inputType="textEmailAddress" />
+            android:hint="Correo electrónico">
 
-        <EditText
-            android:id="@+id/passwordInput"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/emailInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textEmailAddress"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="?attr/textInputOutlinedStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:hint="Contraseña"
-            android:inputType="textPassword" />
+            app:endIconMode="password_toggle">
 
-        <Button
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/passwordInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/emailLoginButton"
+            style="@style/Widget.Nursia.Button.PrimaryCompact"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:background="@drawable/button_soft_action"
-            android:text="Entrar con correo"
-            android:textAllCaps="false"
-            android:textColor="@color/ink" />
+            android:text="Entrar con correo" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/emailRegisterButton"
+            style="@style/Widget.Nursia.Button.Tonal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:background="@drawable/button_soft_action"
-            android:text="Crear cuenta con correo"
-            android:textAllCaps="false"
-            android:textColor="@color/ink" />
+            android:text="Crear cuenta con correo" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -93,34 +103,28 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/googleSignInButton"
+            style="@style/Widget.Nursia.Button.Tonal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:background="@drawable/button_soft_action"
-            android:text="Entrar con Google"
-            android:textAllCaps="false"
-            android:textColor="@color/ink" />
+            android:text="Entrar con Google" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/syncNowButton"
+            style="@style/Widget.Nursia.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:background="@drawable/button_soft_action"
-            android:text="Sincronizar ahora"
-            android:textAllCaps="false"
-            android:textColor="@color/ink" />
+            android:text="Sincronizar ahora" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/signOutButton"
+            style="@style/Widget.Nursia.Button.Outlined"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:background="@drawable/button_soft_action"
-            android:text="Cerrar sesión"
-            android:textAllCaps="false"
-            android:textColor="@color/ink" />
+            android:text="Cerrar sesión" />
     </LinearLayout>
 </ScrollView>

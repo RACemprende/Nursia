@@ -13,21 +13,19 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/backButton"
+            style="@style/Widget.Nursia.Button.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/button_soft_action"
-            android:text="← Volver"
-            android:textAllCaps="false"
-            android:textColor="@color/ink" />
+            android:text="← Volver" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:text="Canjear premios"
-            android:textSize="26sp"
+            android:textAppearance="?attr/textAppearanceHeadlineMedium"
             android:textColor="@color/ink" />
 
         <TextView
@@ -47,43 +45,31 @@
             android:gravity="center_vertical"
             android:baselineAligned="false">
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/prizeBagButton"
+                style="@style/Widget.Nursia.Button.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:minHeight="56dp"
-                android:background="@drawable/button_soft_action"
-                android:text="🎒 Mochila"
-                android:textAllCaps="false"
-                android:textColor="@color/ink"
-                android:textSize="16sp" />
+                android:text="🎒 Mochila" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/addRewardButton"
+                style="@style/Widget.Nursia.Button.PrimaryCompact"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
-                android:minHeight="56dp"
-                android:background="@drawable/button_soft_action"
-                android:text="➕ Añadir"
-                android:textAllCaps="false"
-                android:textColor="@color/ink"
-                android:textSize="16sp" />
+                android:text="➕ Añadir" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/helpButton"
+                style="@style/Widget.Nursia.Button.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
-                android:minHeight="56dp"
-                android:background="@drawable/button_soft_action"
-                android:text="❓ Ayuda"
-                android:textAllCaps="false"
-                android:textColor="@color/ink"
-                android:textSize="16sp" />
+                android:text="❓ Ayuda" />
 
         </LinearLayout>
 

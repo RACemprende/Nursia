@@ -45,25 +45,20 @@
         android:orientation="vertical"
         android:gravity="end">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/buyButton"
+            style="@style/Widget.Nursia.Button.Outlined"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/button_soft_action"
-            android:text="Comprar"
-            android:textAllCaps="false"
-            android:textColor="@color/ink" />
+            android:text="Comprar" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/deleteRewardButton"
+            style="@style/Widget.Nursia.Button.Outlined"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:background="@drawable/button_soft_action"
             android:text="🗑 Eliminar"
-            android:textAllCaps="false"
-            android:textColor="@color/ink"
-            android:textSize="13sp"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

@@ -35,26 +35,23 @@
             android:padding="16dp"
             android:gravity="center">
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/onboardingSkipButton"
+                style="@style/Widget.Nursia.Button.Outlined"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginEnd="8dp"
-                android:text="Saltar"
-                android:background="@drawable/button_soft_action"
-                android:textColor="@color/ink" />
+                android:text="Saltar" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/onboardingNextButton"
+                style="@style/Widget.Nursia.Button.PrimaryCompact"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
-                android:text="Siguiente"
-                android:background="@drawable/button_onboarding_next"
-                android:textColor="@android:color/white"
-                android:textStyle="bold" />
+                android:text="Siguiente" />
 
         </LinearLayout>
     </LinearLayout>

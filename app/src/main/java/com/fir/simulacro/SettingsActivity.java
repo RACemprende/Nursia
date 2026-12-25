@@ -8,11 +8,10 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.view.View;
 import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
-import android.widget.NumberPicker;
-import android.widget.SeekBar;
-import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,32 +19,45 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.google.android.material.button.MaterialButtonToggleGroup;
+import com.google.android.material.datepicker.CalendarConstraints;
+import com.google.android.material.datepicker.DateValidatorPointForward;
+import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.slider.Slider;
+import com.google.android.material.timepicker.MaterialTimePicker;
+import com.google.android.material.timepicker.TimeFormat;
+
+import java.util.Calendar;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
+import java.util.TimeZone;
 
 public class SettingsActivity extends AppCompatActivity {
     private int[] questionCountOptions;
 
-    private NumberPicker hourPicker;
-    private NumberPicker minutePicker;
-    private Spinner questionCountSpinner;
-    private SeekBar thresholdSlider;
+    private AutoCompleteTextView questionCountDropdown;
+    private Slider thresholdSlider;
     private TextView thresholdValueText;
     private TextView permissionStatusText;
+    private Button reminderTimeButton;
     private Button openPermissionSettingsButton;
     private Button testNotificationButton;
     private Button onboardingButton;
     private Button aboutButton;
     private Button selectTheoryCommunitiesButton;
     private Button selectLegislationCommunitiesButton;
-    private Button saveButton;
     private Button cancelButton;
     private Button examDateButton;
-    private String pendingExamDate;
-    private android.widget.RadioGroup questionSourceGroup;
-    private android.view.View communitiesSection;
+    private Button clearExamDateButton;
+    private MaterialButtonToggleGroup questionSourceGroup;
+    private View communitiesSection;
     private AppDatabaseHelper appDatabaseHelper;
+
+    private int reminderHour;
+    private int reminderMinute;
+    private String examDate;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -69,132 +81,166 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
     private void bindViews() {
-        hourPicker = findViewById(R.id.hourPicker);
-        minutePicker = findViewById(R.id.minutePicker);
-        questionCountSpinner = findViewById(R.id.questionCountSpinner);
+        questionCountDropdown = findViewById(R.id.questionCountDropdown);
         thresholdSlider = findViewById(R.id.thresholdSlider);
         thresholdValueText = findViewById(R.id.thresholdValueText);
         permissionStatusText = findViewById(R.id.permissionStatusText);
+        reminderTimeButton = findViewById(R.id.reminderTimeButton);
         openPermissionSettingsButton = findViewById(R.id.openPermissionSettingsButton);
         testNotificationButton = findViewById(R.id.testNotificationButton);
         onboardingButton = findViewById(R.id.onboardingButton);
         aboutButton = findViewById(R.id.aboutButton);
         selectTheoryCommunitiesButton = findViewById(R.id.selectTheoryCommunitiesButton);
         selectLegislationCommunitiesButton = findViewById(R.id.selectLegislationCommunitiesButton);
-        saveButton = findViewById(R.id.saveSettingsButton);
         cancelButton = findViewById(R.id.cancelSettingsButton);
         examDateButton = findViewById(R.id.examDateButton);
+        clearExamDateButton = findViewById(R.id.clearExamDateButton);
         questionSourceGroup = findViewById(R.id.questionSourceGroup);
         communitiesSection = findViewById(R.id.communitiesSection);
     }
 
     private void setupControls() {
-        hourPicker.setMinValue(0);
-        hourPicker.setMaxValue(23);
-        hourPicker.setFormatter(value -> String.format(java.util.Locale.getDefault(), "%02d", value));
-        hourPicker.setValue(UserSettings.getReminderHour(this));
-
-        minutePicker.setMinValue(0);
-        minutePicker.setMaxValue(59);
-        minutePicker.setFormatter(value -> String.format(java.util.Locale.getDefault(), "%02d", value));
-        minutePicker.setValue(UserSettings.getReminderMinute(this));
+        reminderHour = UserSettings.getReminderHour(this);
+        reminderMinute = UserSettings.getReminderMinute(this);
+        refreshReminderButton();
 
         questionCountOptions = UserSettings.getQuizQuestionCountOptions();
         String[] optionLabels = new String[questionCountOptions.length];
         for (int i = 0; i < questionCountOptions.length; i++) {
             optionLabels[i] = String.valueOf(questionCountOptions[i]);
         }
-
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_spinner_item,
-                optionLabels
-        );
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        questionCountSpinner.setAdapter(adapter);
+        questionCountDropdown.setAdapter(new ArrayAdapter<>(this, R.layout.item_dropdown, optionLabels));
 
         int currentCount = UserSettings.getQuizQuestionCount(this);
-        int selectedIndex = 1;
+        int selectedIndex = questionCountOptions.length > 1 ? 1 : 0;
         for (int i = 0; i < questionCountOptions.length; i++) {
             if (questionCountOptions[i] == currentCount) {
                 selectedIndex = i;
                 break;
             }
         }
-        questionCountSpinner.setSelection(selectedIndex);
+        if (questionCountOptions.length > 0) {
+            questionCountDropdown.setText(optionLabels[selectedIndex], false);
+        }
 
-        int thresholdPercent = UserSettings.getAccuracyThresholdPercent(this);
-        thresholdSlider.setMax(100);
-        thresholdSlider.setProgress(thresholdPercent);
+        int thresholdPercent = Math.max(0, Math.min(100, UserSettings.getAccuracyThresholdPercent(this)));
+        thresholdSlider.setValue(thresholdPercent);
         thresholdValueText.setText(thresholdPercent + "%");
 
         refreshCommunityButtons();
 
         boolean eirSource = UserSettings.isEirSource(this);
         questionSourceGroup.check(eirSource ? R.id.sourceEirRadio : R.id.sourceComunidadRadio);
-        communitiesSection.setVisibility(eirSource ? android.view.View.GONE : android.view.View.VISIBLE);
-        questionSourceGroup.setOnCheckedChangeListener((group, checkedId) ->
-                communitiesSection.setVisibility(checkedId == R.id.sourceEirRadio
-                        ? android.view.View.GONE : android.view.View.VISIBLE));
+        communitiesSection.setVisibility(eirSource ? View.GONE : View.VISIBLE);
 
-        pendingExamDate = UserSettings.getExamDate(this);
-        refreshExamDateButton();
-    }
-
-    private void refreshExamDateButton() {
-        examDateButton.setText(pendingExamDate == null
-                ? "Sin fecha (toca para elegir)"
-                : UserSettings.formatExamDateForDisplay(pendingExamDate));
-    }
-
-    private void showExamDatePicker() {
-        java.util.Calendar cal = java.util.Calendar.getInstance();
-        if (pendingExamDate != null) {
-            String[] p = pendingExamDate.split("-");
-            cal.set(Integer.parseInt(p[0]), Integer.parseInt(p[1]) - 1, Integer.parseInt(p[2]));
-        }
-        android.app.DatePickerDialog dialog = new android.app.DatePickerDialog(
-                this,
-                (view, year, month, day) -> {
-                    pendingExamDate = UserSettings.formatExamDate(year, month + 1, day);
-                    refreshExamDateButton();
-                },
-                cal.get(java.util.Calendar.YEAR),
-                cal.get(java.util.Calendar.MONTH),
-                cal.get(java.util.Calendar.DAY_OF_MONTH)
-        );
-        dialog.getDatePicker().setMinDate(System.currentTimeMillis() - 1000L);
-        dialog.setButton(android.content.DialogInterface.BUTTON_NEUTRAL, "Quitar fecha", (d, which) -> {
-            pendingExamDate = null;
-            refreshExamDateButton();
-        });
-        dialog.show();
+        examDate = UserSettings.getExamDate(this);
+        refreshExamDate();
     }
 
     private void setupListeners() {
         openPermissionSettingsButton.setOnClickListener(v -> openRelevantPermissionSettings());
         testNotificationButton.setOnClickListener(v -> testNotificationNow());
         onboardingButton.setOnClickListener(v -> showOnboardingAgain());
-        examDateButton.setOnClickListener(v -> showExamDatePicker());
         aboutButton.setOnClickListener(v -> openAbout());
         selectTheoryCommunitiesButton.setOnClickListener(v -> showCommunityPicker(false));
         selectLegislationCommunitiesButton.setOnClickListener(v -> showCommunityPicker(true));
-        thresholdSlider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            @Override
-            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                thresholdValueText.setText(progress + "%");
-            }
+        reminderTimeButton.setOnClickListener(v -> showReminderTimePicker());
+        examDateButton.setOnClickListener(v -> showExamDatePicker());
+        clearExamDateButton.setOnClickListener(v -> {
+            examDate = null;
+            UserSettings.saveExamDate(this, null);
+            refreshExamDate();
+        });
 
-            @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-            }
-
-            @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
+        questionCountDropdown.setOnItemClickListener((parent, view, position, id) -> {
+            if (position >= 0 && position < questionCountOptions.length) {
+                UserSettings.saveQuizQuestionCount(this, questionCountOptions[position]);
             }
         });
-        saveButton.setOnClickListener(v -> saveSettings());
+
+        thresholdSlider.addOnChangeListener((slider, value, fromUser) ->
+                thresholdValueText.setText((int) value + "%"));
+        thresholdSlider.addOnSliderTouchListener(new Slider.OnSliderTouchListener() {
+            @Override
+            public void onStartTrackingTouch(Slider slider) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(Slider slider) {
+                UserSettings.saveAccuracyThresholdPercent(SettingsActivity.this, (int) slider.getValue());
+            }
+        });
+
+        questionSourceGroup.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            if (!isChecked) {
+                return;
+            }
+            boolean eir = checkedId == R.id.sourceEirRadio;
+            UserSettings.saveEirSource(this, eir);
+            communitiesSection.setVisibility(eir ? View.GONE : View.VISIBLE);
+        });
+
         cancelButton.setOnClickListener(v -> finish());
+    }
+
+    private void refreshReminderButton() {
+        reminderTimeButton.setText(String.format(Locale.getDefault(), "%02d:%02d", reminderHour, reminderMinute));
+    }
+
+    private void showReminderTimePicker() {
+        MaterialTimePicker picker = new MaterialTimePicker.Builder()
+                .setTimeFormat(TimeFormat.CLOCK_24H)
+                .setHour(reminderHour)
+                .setMinute(reminderMinute)
+                .setTitleText("Hora de la notificación diaria")
+                .build();
+        picker.addOnPositiveButtonClickListener(v -> {
+            reminderHour = picker.getHour();
+            reminderMinute = picker.getMinute();
+            UserSettings.saveReminderTime(this, reminderHour, reminderMinute);
+            NotificationScheduler.scheduleDailyReminder(this);
+            refreshReminderButton();
+        });
+        picker.show(getSupportFragmentManager(), "reminderTime");
+    }
+
+    private void refreshExamDate() {
+        examDateButton.setText(examDate == null
+                ? "Sin fecha (toca para elegir)"
+                : UserSettings.formatExamDateForDisplay(examDate));
+        clearExamDateButton.setVisibility(examDate == null ? View.GONE : View.VISIBLE);
+    }
+
+    private void showExamDatePicker() {
+        long todayUtc = MaterialDatePicker.todayInUtcMilliseconds();
+        long selection = todayUtc;
+        if (examDate != null) {
+            try {
+                String[] p = examDate.split("-");
+                Calendar utc = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+                utc.clear();
+                utc.set(Integer.parseInt(p[0]), Integer.parseInt(p[1]) - 1, Integer.parseInt(p[2]));
+                selection = Math.max(utc.getTimeInMillis(), todayUtc);
+            } catch (RuntimeException ignored) {
+            }
+        }
+        CalendarConstraints constraints = new CalendarConstraints.Builder()
+                .setValidator(DateValidatorPointForward.from(todayUtc))
+                .build();
+        MaterialDatePicker<Long> picker = MaterialDatePicker.Builder.datePicker()
+                .setTitleText("Fecha del examen")
+                .setSelection(selection)
+                .setCalendarConstraints(constraints)
+                .build();
+        picker.addOnPositiveButtonClickListener(selected -> {
+            Calendar utc = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+            utc.setTimeInMillis(selected);
+            examDate = UserSettings.formatExamDate(
+                    utc.get(Calendar.YEAR), utc.get(Calendar.MONTH) + 1, utc.get(Calendar.DAY_OF_MONTH));
+            UserSettings.saveExamDate(this, examDate);
+            refreshExamDate();
+        });
+        picker.show(getSupportFragmentManager(), "examDate");
     }
 
     private void refreshPermissionStatus() {
@@ -341,26 +387,6 @@ public class SettingsActivity extends AppCompatActivity {
         return prefix + selected.size() + "/" + available.size();
     }
 
-    private void saveSettings() {
-        int hour = hourPicker.getValue();
-        int minute = minutePicker.getValue();
-        int selectedPosition = questionCountSpinner.getSelectedItemPosition();
-        int count = UserSettings.getQuizQuestionCount(this);
-        if (selectedPosition >= 0 && selectedPosition < questionCountOptions.length) {
-            count = questionCountOptions[selectedPosition];
-        }
-        int thresholdPercent = thresholdSlider.getProgress();
-
-        UserSettings.saveReminderTime(this, hour, minute);
-        UserSettings.saveQuizQuestionCount(this, count);
-        UserSettings.saveAccuracyThresholdPercent(this, thresholdPercent);
-        UserSettings.saveExamDate(this, pendingExamDate);
-        UserSettings.saveEirSource(this, questionSourceGroup.getCheckedRadioButtonId() == R.id.sourceEirRadio);
-        NotificationScheduler.scheduleDailyReminder(this);
-
-        Toast.makeText(this, "Ajustes guardados", Toast.LENGTH_SHORT).show();
-        finish();
-    }
     private void startBackgroundAnimation() {
         android.view.ViewGroup root = findViewById(android.R.id.content);
         if (root == null || root.getChildCount() == 0) {

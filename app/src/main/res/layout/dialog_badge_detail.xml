@@ -41,24 +41,20 @@
         android:textColor="#888888"
         android:textSize="13sp" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/shareBadgeButton"
+        style="@style/Widget.Nursia.Button.PrimaryCompact"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:background="@drawable/button_soft_action"
-        android:text="📤 Compartir"
-        android:textAllCaps="false"
-        android:textColor="@color/ink" />
+        android:text="📤 Compartir" />
 
-    <Button
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/closeButton"
+        style="@style/Widget.Nursia.Button.Outlined"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:background="@drawable/button_soft_action"
-        android:text="Cerrar"
-        android:textAllCaps="false"
-        android:textColor="@color/ink" />
+        android:text="Cerrar" />
 </LinearLayout>
 

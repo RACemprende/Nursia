@@ -12,15 +12,13 @@
         android:orientation="vertical"
         android:padding="12dp">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/backButton"
+            style="@style/Widget.Nursia.Button.Text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:background="@drawable/button_soft_action"
-            android:text="← Volver"
-            android:textAllCaps="false"
-            android:textColor="@color/ink" />
+            android:text="← Volver" />
 
         <TextView
             android:layout_width="match_parent"
@@ -28,7 +26,7 @@
             android:gravity="center"
             android:text="Mis Insignias"
             android:textColor="@color/ink"
-            android:textSize="26sp"
+            android:textAppearance="?attr/textAppearanceHeadlineMedium"
             android:paddingBottom="12dp"/>
 
         <!-- Grid 2x3 para las 6 insignias de la página actual -->
@@ -53,14 +51,12 @@
             android:orientation="horizontal"
             android:paddingTop="12dp">
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/prevPageButton"
+                style="@style/Widget.Nursia.Button.Tonal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/button_soft_action"
-                android:text="◀ Anterior"
-                android:textAllCaps="false"
-                android:textColor="@color/ink" />
+                android:text="◀ Anterior" />
 
             <TextView
                 android:id="@+id/pageText"
@@ -71,14 +67,12 @@
                 android:textColor="@color/ink"
                 android:textSize="16sp" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/nextPageButton"
+                style="@style/Widget.Nursia.Button.Tonal"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/button_soft_action"
-                android:text="Siguiente ▶"
-                android:textAllCaps="false"
-                android:textColor="@color/ink" />
+                android:text="Siguiente ▶" />
         </LinearLayout>
 
     </LinearLayout>

@@ -163,49 +163,41 @@
                 android:gravity="end"
                 android:orientation="horizontal">
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/exitQuizButton"
+                    style="@style/Widget.Nursia.Button.Outlined"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
-                    android:background="@drawable/button_soft_action"
-                    android:text="Salir"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ink" />
+                    android:text="Salir" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/pauseQuizButton"
+                    style="@style/Widget.Nursia.Button.Outlined"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
-                    android:background="@drawable/button_soft_action"
-                    android:text="Pausar"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ink" />
+                    android:text="Pausar" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/finishNowButton"
+                    style="@style/Widget.Nursia.Button.Outlined"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:layout_weight="1"
-                    android:background="@drawable/button_soft_action"
                     android:text="Terminar ya"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ink"
                     android:visibility="gone" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/nextButton"
+                    style="@style/Widget.Nursia.Button.PrimaryCompact"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/button_menu_item"
                     android:text="Siguiente"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ink"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -282,25 +274,21 @@
                 android:layout_marginTop="12dp"
                 android:orientation="horizontal">
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/blankButton"
+                    style="@style/Widget.Nursia.Button.Outlined"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/button_soft_action"
-                    android:text="Dejar vacía"
-                    android:textAllCaps="false"
-                    android:textColor="@color/ink" />
+                    android:text="Dejar vacía" />
             </LinearLayout>
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/copyPromptButton"
+                style="@style/Widget.Nursia.Button.Tonal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/button_soft_action"
-                android:text="Preguntar a IA"
-                android:textAllCaps="false"
-                android:textColor="@color/ink" />
+                android:text="Preguntar a IA" />
 
             <TextView
                 android:id="@+id/feedbackText"
@@ -334,8 +322,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Resultado"
-                android:textSize="26sp"
-                android:textColor="@color/ink" />
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                android:textColor="?attr/colorOnSurface" />
 
             <TextView
                 android:id="@+id/scoreText"
@@ -343,7 +331,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="0/20"
-                android:textSize="24sp" />
+                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                android:textColor="?attr/colorOnSurface" />
 
             <TextView
                 android:id="@+id/netasText"
@@ -351,9 +340,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="NOTA: 0.00"
-                android:textSize="30sp"
-                android:textColor="@color/primary"
-                android:textStyle="bold" />
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                android:textColor="?attr/colorPrimary" />
 
             <TextView
                 android:id="@+id/finalTimeText"
@@ -382,58 +370,48 @@
                 android:scaleType="fitCenter"
                 android:visibility="gone" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/anotherSimulationButton"
+                style="@style/Widget.Nursia.Button.PrimaryCompact"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:background="@drawable/button_soft_action"
-                android:text="Estoy fuerte, me apetece otro"
-                android:textAllCaps="false"
-                android:textColor="@color/ink" />
+                android:text="Estoy fuerte, me apetece otro" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/reviewAnswersButton"
+                style="@style/Widget.Nursia.Button.Tonal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="@drawable/button_soft_action"
                 android:text="Repasar mis respuestas"
-                android:textAllCaps="false"
-                android:textColor="@color/ink"
                 android:visibility="gone" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/shareDailyButton"
+                style="@style/Widget.Nursia.Button.Tonal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="@drawable/button_soft_action"
                 android:text="📤 Compartir"
-                android:textAllCaps="false"
-                android:textColor="@color/ink"
                 android:visibility="gone" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/shareExamButton"
+                style="@style/Widget.Nursia.Button.Tonal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="@drawable/button_soft_action"
                 android:text="📤 Compartir"
-                android:textAllCaps="false"
-                android:textColor="@color/ink"
                 android:visibility="gone" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/restartButton"
+                style="@style/Widget.Nursia.Button.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="@drawable/button_soft_action"
-                android:text="Volver al menú principal"
-                android:textAllCaps="false"
-                android:textColor="@color/ink" />
+                android:text="Volver al menú principal" />
 
             <LinearLayout
                 android:id="@+id/examPaceContainer"

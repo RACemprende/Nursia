@@ -35,6 +35,9 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.checkbox.MaterialCheckBox;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -57,13 +60,6 @@ public class MainActivity extends AppCompatActivity {
     private static final String DAILY_RESULT_KEY = "daily_result_json";
     private static final int REAL_EXAM_QUESTION_COUNT = 200;
     private static final int WRONG_ANSWERS_PER_PENALTY = 3;
-    private static final int[] OPTION_BUTTON_BACKGROUNDS = {
-            R.drawable.option_button_neutral,
-            R.drawable.option_button_neutral,
-            R.drawable.option_button_neutral,
-            R.drawable.option_button_neutral,
-            R.drawable.option_button_neutral
-    };
 
     private android.widget.ScrollView rootScrollView;
     private View startLayout;
@@ -126,7 +122,7 @@ public class MainActivity extends AppCompatActivity {
     private long lastElapsedMs = 0L;
     private long currentQuestionStartMs = 0L;
     private final List<CheckBox> optionTickBoxes = new ArrayList<>();
-    private final List<Button> optionButtons = new ArrayList<>();
+    private final List<MaterialButton> optionButtons = new ArrayList<>();
     private int selectedTickIndex = -1;
     private boolean syncingTickSelection = false;
     private AppDatabaseHelper appDatabaseHelper;
@@ -355,7 +351,8 @@ public class MainActivity extends AppCompatActivity {
         clearPausedQuiz();
         List<FirQuestion> bank = new ArrayList<>();
         try {
-            for (FirQuestionsDbHelper.QuestionRecord q : firQuestionsDbHelper.loadAllQuestionsUnfiltered()) {
+            // Sin legislación: depende de la comunidad y el reto tiene que ser igual para todos
+            for (FirQuestionsDbHelper.QuestionRecord q : firQuestionsDbHelper.loadAllQuestionsWithoutLegislation()) {
                 bank.add(new FirQuestion(q.comunidad, q.year, q.questionNumber, q.statement, q.options, q.correctIndex));
             }
         } catch (Exception e) {
@@ -505,7 +502,7 @@ public class MainActivity extends AppCompatActivity {
             }
             optionRow.setLayoutParams(rowParams);
 
-            CheckBox tickBox = new CheckBox(this);
+            CheckBox tickBox = new MaterialCheckBox(this);
             LinearLayout.LayoutParams tickParams = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -516,20 +513,24 @@ public class MainActivity extends AppCompatActivity {
             tickBox.setOnClickListener(v -> onTickSelectionChanged(index, tickBox.isChecked()));
             optionTickBoxes.add(tickBox);
 
-            Button btn = new Button(this);
+            MaterialButton btn = new MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     0,
                     LinearLayout.LayoutParams.WRAP_CONTENT
             );
             params.weight = 1f;
             btn.setLayoutParams(params);
-            btn.setBackgroundResource(OPTION_BUTTON_BACKGROUNDS[i % OPTION_BUTTON_BACKGROUNDS.length]);
             btn.setText(option);
             btn.setAllCaps(false);
-            btn.setTextColor(Color.parseColor("#4A4A4A"));
-            btn.setPadding(dpToPx(16), dpToPx(16), dpToPx(16), dpToPx(16));
+            btn.setTextColor(getColor(R.color.ink));
+            btn.setTextSize(15f);
+            btn.setInsetTop(0);
+            btn.setInsetBottom(0);
+            btn.setCornerRadius(dpToPx(14));
+            btn.setPadding(dpToPx(16), dpToPx(14), dpToPx(16), dpToPx(14));
             btn.setSingleLine(false);
             btn.setGravity(android.view.Gravity.START | android.view.Gravity.CENTER_VERTICAL);
+            styleOption(btn, R.color.surface_card, R.color.hairline_strong, 1);
             btn.setOnClickListener(v -> onOptionSelected(index, btn.getText().toString()));
             optionButtons.add(btn);
 
@@ -748,28 +749,34 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private void styleOption(MaterialButton button, int fillColorRes, int strokeColorRes, int strokeDp) {
+        button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getColor(fillColorRes)));
+        button.setStrokeColor(android.content.res.ColorStateList.valueOf(getColor(strokeColorRes)));
+        button.setStrokeWidth(dpToPx(strokeDp));
+    }
+
     private void highlightAnswerOptions(int selectedIndex, int correctIndex, boolean correct) {
         for (int i = 0; i < optionButtons.size(); i++) {
-            Button optionButton = optionButtons.get(i);
-            optionButton.setBackgroundResource(R.drawable.option_button_neutral);
+            MaterialButton optionButton = optionButtons.get(i);
+            styleOption(optionButton, R.color.surface_strong, R.color.hairline_strong, 1);
             optionButton.setAlpha(0.6f);
         }
         if (correct) {
             if (selectedIndex >= 0 && selectedIndex < optionButtons.size()) {
-                Button selectedButton = optionButtons.get(selectedIndex);
-                selectedButton.setBackgroundResource(R.drawable.option_button_correct);
+                MaterialButton selectedButton = optionButtons.get(selectedIndex);
+                styleOption(selectedButton, R.color.semantic_success_fill, R.color.semantic_success, 2);
                 selectedButton.setAlpha(1f);
             }
             return;
         }
         if (selectedIndex >= 0 && selectedIndex < optionButtons.size()) {
-            Button selectedButton = optionButtons.get(selectedIndex);
-            selectedButton.setBackgroundResource(R.drawable.option_button_incorrect);
+            MaterialButton selectedButton = optionButtons.get(selectedIndex);
+            styleOption(selectedButton, R.color.semantic_error_fill, R.color.semantic_error, 2);
             selectedButton.setAlpha(1f);
         }
         if (correctIndex >= 0 && correctIndex < optionButtons.size()) {
-            Button correctButton = optionButtons.get(correctIndex);
-            correctButton.setBackgroundResource(R.drawable.option_button_correct);
+            MaterialButton correctButton = optionButtons.get(correctIndex);
+            styleOption(correctButton, R.color.semantic_success_fill, R.color.semantic_success, 2);
             correctButton.setAlpha(1f);
         }
     }

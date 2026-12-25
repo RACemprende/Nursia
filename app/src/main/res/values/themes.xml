@@ -160,6 +160,31 @@
         <item name="android:textAppearance">@style/TextAppearance.Nursia.LabelLarge</item>
     </style>
 
+    <!-- Botón principal compacto (Siguiente, acciones dentro de pantallas) -->
+    <style name="Widget.Nursia.Button.PrimaryCompact" parent="Widget.Nursia.Button.Primary">
+        <item name="android:textAppearance">@style/TextAppearance.Nursia.TitleMedium</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <!-- Botón tonal compacto -->
+    <style name="Widget.Nursia.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+        <item name="android:textAppearance">@style/TextAppearance.Nursia.LabelLarge</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Botón con borde (acciones secundarias: salir, pausar, dejar vacía...) -->
+    <style name="Widget.Nursia.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textAppearance">@style/TextAppearance.Nursia.LabelLarge</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
     <!-- Opción de un grupo de botones tipo selector -->
     <style name="Widget.Nursia.Button.Toggle" parent="Widget.Material3.Button.OutlinedButton">
         <item name="backgroundTint">@color/nursia_toggle_background</item>

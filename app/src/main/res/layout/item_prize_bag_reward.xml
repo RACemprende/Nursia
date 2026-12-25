@@ -38,24 +38,20 @@
             android:layout_marginTop="10dp"
             android:orientation="horizontal">
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/bagRedeemButton"
+                style="@style/Widget.Nursia.Button.PrimaryCompact"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/button_soft_action"
-                android:text="Canjear"
-                android:textAllCaps="false"
-                android:textColor="@color/ink" />
+                android:text="Canjear" />
 
-            <Button
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/bagCancelButton"
+                style="@style/Widget.Nursia.Button.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:background="@drawable/button_soft_action"
-                android:text="Cancelar"
-                android:textAllCaps="false"
-                android:textColor="@color/ink" />
+                android:text="Cancelar" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>
