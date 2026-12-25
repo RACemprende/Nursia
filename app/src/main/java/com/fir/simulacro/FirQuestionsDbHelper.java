@@ -21,6 +21,10 @@ public class FirQuestionsDbHelper {
         return mapQuestions(appDatabaseHelper.loadAllQuestionsUnfiltered());
     }
 
+    public List<QuestionRecord> loadAllQuestionsWithoutLegislation() throws IOException {
+        return mapQuestions(appDatabaseHelper.loadAllQuestionsWithoutLegislation());
+    }
+
     public List<QuestionRecord> loadQuestionsByStates(List<String> states) throws IOException {
         return mapQuestions(appDatabaseHelper.loadQuestionsByStates(states));
     }

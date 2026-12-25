@@ -117,9 +117,14 @@ public class AppDatabaseHelper extends SQLiteOpenHelper {
         return queryQuestions(db, null, false);
     }
 
+    public synchronized List<QuestionRecord> loadAllQuestionsWithoutLegislation() throws IOException {
+        SQLiteDatabase db = getInitializedDatabase();
+        return queryQuestions(db, null, false, null, null, null, true);
+    }
+
     public synchronized List<QuestionRecord> loadQuestionsByTopic(String tema, String subtema, List<String> states, String texto) throws IOException {
         SQLiteDatabase db = getInitializedDatabase();
-        return queryQuestions(db, states, true, tema, subtema, texto);
+        return queryQuestions(db, states, true, tema, subtema, texto, false);
     }
 
     public synchronized int countQuestionsByTopic(String tema, String subtema, List<String> states, String texto) throws IOException {
@@ -129,7 +134,7 @@ public class AppDatabaseHelper extends SQLiteOpenHelper {
         String alias = "q.";
         StringBuilder sql = new StringBuilder("SELECT COUNT(*) FROM ").append(QUESTIONS_VIEW).append(" q ");
         List<String> args = new ArrayList<>();
-        appendQuestionJoinAndFilters(sql, args, withStates, states, eirSource, true, tema, subtema, texto, alias);
+        appendQuestionJoinAndFilters(sql, args, withStates, states, eirSource, true, tema, subtema, texto, false, alias);
         try (Cursor cursor = db.rawQuery(sql.toString(), args.toArray(new String[0]))) {
             return cursor.moveToFirst() ? cursor.getInt(0) : 0;
         }
@@ -173,7 +178,7 @@ public class AppDatabaseHelper extends SQLiteOpenHelper {
 
     private void appendQuestionJoinAndFilters(StringBuilder sql, List<String> argsList, boolean withStates,
                                               List<String> states, boolean eirSource, boolean applyCommunityFilter,
-                                              String tema, String subtema, String texto, String alias) {
+                                              String tema, String subtema, String texto, boolean excludeLegislation, String alias) {
         if (withStates) {
             sql.append(" JOIN ").append(TABLE_QUESTION_PROGRESS).append(" p ")
                     .append("ON p.comunidad = q.comunidad AND p.year = CAST(q.exam_year AS TEXT) AND p.question_number = CAST(q.question_number AS TEXT) ");
@@ -208,6 +213,11 @@ public class AppDatabaseHelper extends SQLiteOpenHelper {
             }
             sql.append(")");
         }
+        if (excludeLegislation) {
+            sql.append(" AND (TRIM(").append(alias).append("subject_name) IS NULL OR TRIM(")
+                    .append(alias).append("subject_name) != ?)");
+            argsList.add(LEGISLATION_SUBJECT);
+        }
         if (applyCommunityFilter && !eirSource) {
             appendCommunityFilter(sql, argsList, alias,
                     UserSettings.getTheoryCommunitiesFilter(context),
@@ -216,11 +226,11 @@ public class AppDatabaseHelper extends SQLiteOpenHelper {
     }
 
     private List<QuestionRecord> queryQuestions(SQLiteDatabase db, List<String> states, boolean applyCommunityFilter) {
-        return queryQuestions(db, states, applyCommunityFilter, null, null, null);
+        return queryQuestions(db, states, applyCommunityFilter, null, null, null, false);
     }
 
     private List<QuestionRecord> queryQuestions(SQLiteDatabase db, List<String> states, boolean applyCommunityFilter,
-                                                String tema, String subtema, String texto) {
+                                                String tema, String subtema, String texto, boolean excludeLegislation) {
         List<QuestionRecord> questions = new ArrayList<>();
         boolean eirSource = UserSettings.isEirSource(context);
 
@@ -244,7 +254,7 @@ public class AppDatabaseHelper extends SQLiteOpenHelper {
         if (!alias.isEmpty()) {
             sql.append(" q");
         }
-        appendQuestionJoinAndFilters(sql, argsList, withStates, states, eirSource, applyCommunityFilter, tema, subtema, texto, alias);
+        appendQuestionJoinAndFilters(sql, argsList, withStates, states, eirSource, applyCommunityFilter, tema, subtema, texto, excludeLegislation, alias);
         sql.append(" ORDER BY ").append(alias).append("comunidad, ")
                 .append(alias).append("exam_year, ")
                 .append(alias).append("question_number");
