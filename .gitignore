@@ -6,3 +6,9 @@ app/build/
 local.properties
 *.apk
 *.aab
+
+# Firma de release (no subir)
+keystore.properties
+*.keystore
+*.jks
+datos-privados/
