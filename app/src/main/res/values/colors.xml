@@ -5,6 +5,8 @@
     <color name="primary">#8CD2C0</color>
     <color name="primary_active">#70BFA9</color>
     <color name="on_primary">#ffffff</color>
+    <!-- Verde profundo para texto, iconos y enlaces (contraste AA sobre blanco) -->
+    <color name="nursia_primary">#2F7F6B</color>
 
     <!-- Canvas / Surfaces -->
     <color name="canvas">#f7f7f4</color>

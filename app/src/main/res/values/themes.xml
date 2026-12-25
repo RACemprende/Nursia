@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema base de Nursia: Material 3 con la paleta menta de la app.
+         primary = verde profundo (texto, iconos, enlaces: contraste AA sobre blanco)
+         primaryContainer = menta Nursia (botones principales) -->
+    <style name="Theme.Nursia" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/nursia_primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary</item>
+        <item name="colorOnPrimaryContainer">@color/ink</item>
+
+        <item name="colorSecondary">@color/nursia_primary</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
+        <item name="colorSecondaryContainer">@color/timeline_done</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
+
+        <item name="colorTertiary">@color/nursia_primary</item>
+        <item name="colorOnTertiary">@color/on_primary</item>
+        <item name="colorTertiaryContainer">@color/timeline_done</item>
+        <item name="colorOnTertiaryContainer">@color/ink</item>
+
+        <item name="colorError">@color/semantic_error</item>
+        <item name="colorOnError">@color/on_primary</item>
+        <item name="colorErrorContainer">@color/semantic_error_fill</item>
+        <item name="colorOnErrorContainer">@color/ink</item>
+
+        <item name="android:colorBackground">@color/canvas</item>
+        <item name="colorOnBackground">@color/ink</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorSurfaceVariant">@color/hairline_soft</item>
+        <item name="colorOnSurfaceVariant">@color/body</item>
+        <item name="colorOutline">@color/muted</item>
+        <item name="colorOutlineVariant">@color/hairline_strong</item>
+        <item name="colorSurfaceContainerLowest">@color/surface_card</item>
+        <item name="colorSurfaceContainerLow">@color/canvas_soft</item>
+        <item name="colorSurfaceContainer">@color/canvas</item>
+        <item name="colorSurfaceContainerHigh">@color/hairline_soft</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_strong</item>
+
+        <!-- Transición: los <Button> antiguos siguen siendo botones normales con su fondo propio.
+             Los botones nuevos usan MaterialButton de forma explícita. -->
+        <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
+        <item name="buttonStyle">@style/Widget.AppCompat.Button</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Nursia.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Nursia.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Nursia.Large</item>
+
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Nursia.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Nursia.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Nursia.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Nursia.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Nursia.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Nursia.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Nursia.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Nursia.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Nursia.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Nursia.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Nursia.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Nursia.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Nursia.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Nursia.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Nursia.LabelSmall</item>
+    </style>
+
+    <!-- Formas -->
+    <style name="ShapeAppearance.Nursia.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Nursia.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Nursia.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <!-- Tipografía: titulares en sans-serif-black (como el logo), títulos y etiquetas en medium, texto en regular -->
+    <style name="TextAppearance.Nursia.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+    <style name="TextAppearance.Nursia.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+    <style name="TextAppearance.Nursia.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+    <style name="TextAppearance.Nursia.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+    <style name="TextAppearance.Nursia.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+    <style name="TextAppearance.Nursia.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+    <style name="TextAppearance.Nursia.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.Nursia.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.Nursia.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.Nursia.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="TextAppearance.Nursia.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="TextAppearance.Nursia.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="TextAppearance.Nursia.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.Nursia.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="TextAppearance.Nursia.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- Textos de botón del menú -->
+    <style name="TextAppearance.Nursia.ButtonPrimary" parent="TextAppearance.Nursia.HeadlineSmall">
+        <item name="android:textSize">22sp</item>
+    </style>
+    <style name="TextAppearance.Nursia.ButtonSecondary" parent="TextAppearance.Nursia.TitleMedium">
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <!-- Botón principal: relleno menta Nursia -->
+    <style name="Widget.Nursia.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">?attr/colorPrimaryContainer</item>
+        <item name="android:textColor">?attr/colorOnPrimaryContainer</item>
+        <item name="android:textAppearance">@style/TextAppearance.Nursia.ButtonPrimary</item>
+        <item name="android:minHeight">62dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Botón secundario: tonal menta clara -->
+    <style name="Widget.Nursia.Button.Secondary" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+        <item name="android:textAppearance">@style/TextAppearance.Nursia.ButtonSecondary</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Botón de texto (volver, etc.) -->
+    <style name="Widget.Nursia.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAppearance">@style/TextAppearance.Nursia.LabelLarge</item>
+    </style>
+
+    <!-- Opción de un grupo de botones tipo selector -->
+    <style name="Widget.Nursia.Button.Toggle" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/nursia_toggle_background</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textAppearance">@style/TextAppearance.Nursia.LabelLarge</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+</resources>
